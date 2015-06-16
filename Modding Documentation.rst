@@ -2,7 +2,7 @@
 Support_Updater Usage Documentation
 ===================================
 
-Introducing a simple, easy-to-use update system for Blockland mods. Support_Updater uses a repository system to allow for easy add-on updating. This README file explains the basics of setting up your own repository and update system.
+Support_Updater uses a repository system to allow for easy add-on updating. This README file explains the basics of setting up your own repository and update system.
 
 .. sectnum::
 .. contents:: Table of Contents
@@ -17,29 +17,35 @@ Clients will be notified of updates when running either the Blockland client or 
 version.txt - The Version File
 ------------------------------
 
-Each add-on that will work with Support_Updater must contain a text file called "version.txt". This file contains three important fields: version number, release channel, and repository URL.
+Each add-on that will work with Support_Updater must contain a text file called "version.txt". This file contains at least three important fields: version number, release channel, and repository URL.
 
 Here is an example file::
 
 	version	0.2.1
 	channel	release
 	repository	mods.greek2me.us/repository.txt
+	format	TML
+	id	5729
 
 Descriptions of fields:
 
 -	*version* is the version number of the add-on. Please see the `Version Numbering`_ section for more details.
--	*channel* is the release channel of the add-on. The channel can be named whatever is desired, but it must correspond to a channel in the repository. These are useful when creating beta or development versions of add-ons. Please see the `Repository Format`_ section for further details.
+-	*channel* is the release channel of the add-on. The channel can be named whatever is desired, but it must correspond to a channel in the repository. These are useful when creating beta or development versions of add-ons. Please see the `TML Repository Format`_ section for further details.
 -	*repository* is a URL pointing to the repository where this add-on is maintained. Please see the `Repositories`_ section of this file.
+-	*format* is an **optional** field that specifies the repository format. Accepted formats are TML (Torque Markup Language) and JSON. Defaults to TML if blank.
+-	*id* is an **optional** field that allows add-on hosting services to specify the ID number of the add-on. This number will be sent when the repository is queried. See `Information Sent to Repository Server`_.
 
 Repositories
 ------------
 
-A repository is merely a text file containing special Torque Markup Language (TML) tags which tell the client information about updates.
+A repository is merely a text file containing TML (Torque Markup Language) or JSON tags which convey information about updates to the client. The default repository format is TML.
 
-Repository Format
-~~~~~~~~~~~~~~~~~
+TML Repository Format
+~~~~~~~~~~~~~~~~~~~~~
 
-This is the basic structure of a repository::
+Torque Markup Language is the default repository format for legacy reasons. New repositories may use JSON instead.
+
+This is the basic structure of a TML repository::
 
 	<repository>
 		<addon:My_AddOn>
@@ -95,8 +101,8 @@ Use a channel wildcard in your repository to affect all channels::
 		</addon>
 	</repository>
 
-Repository Tags
-~~~~~~~~~~~~~~~
+TML Repository Tags
++++++++++++++++++++
 
 -	*repository* is the opening tag of the repository. If desired, the repository can be given a name using <repository:Your Name Here>.
 -	*addon* denotes an add-on with the name of the add-on as the first argument. For example: <addon:Support_Updater>.
@@ -107,6 +113,65 @@ Repository Tags
 -	*changelog* contains a link to the change log for this file. Please see the `Change Logs`_ section of this file for more details.
 -	*desc*	should be used to give a brief description of the add-on and its purpose.
 
+JSON Repository Format
+~~~~~~~~~~~~~~~~~~~~~~
+
+The following is an example of a basic JSON repository. If using a JSON repository, be sure to set the "format" flag to "JSON" in your version.txt files.
+
+::
+
+	{
+		"name":"GreekMods",
+		"add-ons":
+		[
+			{
+				"name":"Support_Updater",
+				"description":"Support_Updater is used to update mods and stuff.",
+				"channels":
+				[
+					{
+						"name":"release",
+						"version":"3.8.1",
+						"restartRequired":"3.8-rc-1",
+						"file":"http://mods.greek2me.us/storage/Support_Updater.zip"
+					},
+					{
+						"name":"beta",
+						"version":"4.0-beta-3",
+						"restartRequired":"3.8-rc-1",
+						"file":"http://mods.greek2me.us/storage/beta/Support_Updater.zip"
+					}
+				]
+			},
+			{
+				"name":"Some_AddOn",
+				"channels":
+				[
+					{
+						"name":"release",
+						"version":"2.7.3-rc.7",
+						"file":"http://mods.greek2me.us/storage/Some_AddOn.zip",
+						"changelog":"http://mods.greek2me.us/changelog/Some_AddOn.txt"
+					}
+				]
+			},
+			{
+				"name":"Event_MinigameSpawn",
+				"channels":
+				[
+					{
+						"name":"*",
+						"version":"1.0.0",
+						"file":"http://mods.greek2me.us/storage/Event_MinigameSpawn.zip",
+						"changelog":"http://mods.greek2me.us/changelog/Event_MinigameSpawn.txt"
+					}
+				]
+			}
+		]
+	}
+
+Please see the `TML Repository Tags`_ section for more details on keys such as 'version', 'restartRequired', etc.
+
 Where to Host Your Repository
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -114,10 +179,16 @@ Repositories can be hosted on any website that provides a direct link to your pl
 
 If desired, the repository URL can be made much cleaner by setting it as the index file of a website. For example, mods.greek2me.us/repository.txt can be simplified to mods.greek2me.us.
 
-User Statistics
-~~~~~~~~~~~~~~~
+Information Sent to Repository Server
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Support_Updater automatically passes a GET variable called 'user' to the repository, which contains the username and can be used for statistics.
+
+Additionally, a list of add-ons belonging to the repository that have the ID flag set in their version.txt file will be sent via a GET variable called 'mods' in a dash-delimited format, like this example::
+
+	4634-3146-3155-5464-2144
+
+Each number in the above example signifies an add-on ID.
 
 Version Numbering
 -----------------
@@ -129,7 +200,7 @@ Support_Updater is fully compliant with the `Semantic Versioning`_ standard. You
 Change Logs
 -----------
 
-Change logs are stored in a separate file from the repository. The repository references them using the <changlog> tag. See `Repository Tags`_ for more information.
+Change logs are stored in a separate file from the repository. The repository references them using the <changlog> tag. See `TML Repository Tags`_ for more information.
 
 Formatting
 ~~~~~~~~~~
