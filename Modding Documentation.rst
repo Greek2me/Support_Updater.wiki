@@ -35,6 +35,35 @@ Descriptions of fields:
 -	*format* is an **optional** field that specifies the repository format. Accepted formats are TML (Torque Markup Language) and JSON. Defaults to TML if blank.
 -	*id* is an **optional** field that allows add-on hosting services to specify the ID number of the add-on. This number will be sent when the repository is queried. See `Information Sent to Repository Server`_.
 
+Alternative Format: version.json
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Support_Updater now supports the use of JSON in version information files. Version.json files offer more options and greater flexibility than version.txt files. Here is an example JSON file::
+
+	{
+		"version":"3.2.3",
+		"channel":"release",
+		"repositories":
+		[
+			{
+				"url":"http://mods.greek2me.us",
+				"format":"TML"
+			},
+			{
+				"url":"http://example.com/myRepository.php",
+				"format":"JSON",
+				"id":"52"
+			},
+			{
+				"url":"http://example.org",
+				"format":"TML",
+				"id":"17b"
+			}
+		]
+	}
+
+Note that this format allows for multiple repositories to be specified. These will be tried in order until a working repository is found. This allows for a fallback in case of repository loss.
+
 Repositories
 ------------
 
