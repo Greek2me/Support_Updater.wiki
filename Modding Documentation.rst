@@ -93,6 +93,7 @@ An example of a more complicated repository::
 				<version:0.2.1>
 				<restartRequired:0.2.1>
 				<file:mods.greek2me.us/storage/Support_Updater/Support_Updater.zip>
+				<crc:1331067106>
 				<changelog:mods.greek2me.us/storage/Support_Updater/change.log>
 			</channel>
 		</addon>
@@ -133,14 +134,15 @@ Use a channel wildcard in your repository to affect all channels::
 TML Repository Tags
 +++++++++++++++++++
 
--	*repository* is the opening tag of the repository. If desired, the repository can be given a name using <repository:Your Name Here>.
 -	*addon* denotes an add-on with the name of the add-on as the first argument. For example: <addon:Support_Updater>.
--	*channel* corresponds to the channel specified in version.txt. There may be multiple channels specified for the same add-on. See the example above.
--	*version* contains the version number of the latest release in that channel. See `Version Numbering`_ for more information.
--	*restartRequired* specifies the latest version that requires a restart upon updating. If a client is updating from a version below this number to a version at or above this number, a restart will be required.
--	*file*	contains a link to the updated ".zip" file for this add-on.
 -	*changelog* contains a link to the change log for this file. Please see the `Change Logs`_ section of this file for more details.
--	*desc*	should be used to give a brief description of the add-on and its purpose.
+-	*channel* corresponds to the channel specified in version.txt. There may be multiple channels specified for the same add-on. See the example above.
+-	*crc* is an optional field specifying a CRC value for the file. This is used to ensure that the file was downloaded properly.
+-	*desc* should be used to give a brief description of the add-on and its purpose.
+-	*file* contains a link to the updated ".zip" file for this add-on.
+-	*repository* is the opening tag of the repository. If desired, the repository can be given a name using <repository:Your Name Here>.
+-	*restartRequired* specifies the latest version that requires a restart upon updating. If a client is updating from a version below this number to a version at or above this number, a restart will be required.
+-	*version* contains the version number of the latest release in that channel. See `Version Numbering`_ for more information.
 
 JSON Repository Format
 ~~~~~~~~~~~~~~~~~~~~~~
